@@ -35,7 +35,8 @@ namespace PhishingGame.Data
             }
         }
 
-        // Bilgiler doğruysa kullanıcıyı, yanlışsa null döndürür
+        // Bilgiler doğruysa kullanıcıyı, yanlışsa null döndürür.
+        // Kullanıcı adı ve şifrede büyük/küçük harf fark eder: Efe ile EFE ayrı kişilerdir.
         public static User Login(string username, string password)
         {
             using (var connection = Database.Open())

@@ -199,7 +199,7 @@
             this.lblRegisterUser.Name = "lblRegisterUser";
             this.lblRegisterUser.Size = new System.Drawing.Size(300, 20);
             this.lblRegisterUser.TabIndex = 12;
-            this.lblRegisterUser.Text = "Kullanıcı adı (en az 3 karakter)";
+            this.lblRegisterUser.Text = "Kullanıcı adı (en az 3, büyük/küçük harf ayrı)";
             this.lblRegisterUser.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             //
             // txtRegisterUser
