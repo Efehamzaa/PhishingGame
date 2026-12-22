@@ -41,11 +41,23 @@
             this.lblUnlockedLevel = new System.Windows.Forms.Label();
             this.pnlBadges = new PhishingGame.Controls.ModernPanel();
             this.lblBadgesTitle = new System.Windows.Forms.Label();
+            this.picBadge1 = new System.Windows.Forms.PictureBox();
+            this.picBadge2 = new System.Windows.Forms.PictureBox();
+            this.picBadge3 = new System.Windows.Forms.PictureBox();
+            this.picBadge4 = new System.Windows.Forms.PictureBox();
+            this.picBadge5 = new System.Windows.Forms.PictureBox();
+            this.picBadge6 = new System.Windows.Forms.PictureBox();
             this.dgvBadges = new System.Windows.Forms.DataGridView();
             this.colBadge = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colHow = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnClose = new PhishingGame.Controls.RoundedButton();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBadges)).BeginInit();
             this.SuspendLayout();
             //
@@ -181,10 +193,16 @@
             // pnlBadges
             //
             this.pnlBadges.Controls.Add(this.lblBadgesTitle);
+            this.pnlBadges.Controls.Add(this.picBadge1);
+            this.pnlBadges.Controls.Add(this.picBadge2);
+            this.pnlBadges.Controls.Add(this.picBadge3);
+            this.pnlBadges.Controls.Add(this.picBadge4);
+            this.pnlBadges.Controls.Add(this.picBadge5);
+            this.pnlBadges.Controls.Add(this.picBadge6);
             this.pnlBadges.Controls.Add(this.dgvBadges);
             this.pnlBadges.Location = new System.Drawing.Point(24, 222);
             this.pnlBadges.Name = "pnlBadges";
-            this.pnlBadges.Size = new System.Drawing.Size(552, 290);
+            this.pnlBadges.Size = new System.Drawing.Size(552, 354);
             this.pnlBadges.TabIndex = 11;
             this.pnlBadges.BackColor = System.Drawing.Color.White;
             this.pnlBadges.Radius = 14;
@@ -199,11 +217,59 @@
             this.lblBadgesTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblBadgesTitle.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
             //
+            // picBadge1
+            //
+            this.picBadge1.Location = new System.Drawing.Point(35, 46);
+            this.picBadge1.Name = "picBadge1";
+            this.picBadge1.Size = new System.Drawing.Size(52, 52);
+            this.picBadge1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge1.TabStop = false;
+            //
+            // picBadge2
+            //
+            this.picBadge2.Location = new System.Drawing.Point(121, 46);
+            this.picBadge2.Name = "picBadge2";
+            this.picBadge2.Size = new System.Drawing.Size(52, 52);
+            this.picBadge2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge2.TabStop = false;
+            //
+            // picBadge3
+            //
+            this.picBadge3.Location = new System.Drawing.Point(207, 46);
+            this.picBadge3.Name = "picBadge3";
+            this.picBadge3.Size = new System.Drawing.Size(52, 52);
+            this.picBadge3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge3.TabStop = false;
+            //
+            // picBadge4
+            //
+            this.picBadge4.Location = new System.Drawing.Point(293, 46);
+            this.picBadge4.Name = "picBadge4";
+            this.picBadge4.Size = new System.Drawing.Size(52, 52);
+            this.picBadge4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge4.TabStop = false;
+            //
+            // picBadge5
+            //
+            this.picBadge5.Location = new System.Drawing.Point(379, 46);
+            this.picBadge5.Name = "picBadge5";
+            this.picBadge5.Size = new System.Drawing.Size(52, 52);
+            this.picBadge5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge5.TabStop = false;
+            //
+            // picBadge6
+            //
+            this.picBadge6.Location = new System.Drawing.Point(465, 46);
+            this.picBadge6.Name = "picBadge6";
+            this.picBadge6.Size = new System.Drawing.Size(52, 52);
+            this.picBadge6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge6.TabStop = false;
+            //
             // dgvBadges
             //
             this.dgvBadges.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvBadges.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colBadge, this.colHow, this.colDate });
-            this.dgvBadges.Location = new System.Drawing.Point(18, 46);
+            this.dgvBadges.Location = new System.Drawing.Point(18, 110);
             this.dgvBadges.Name = "dgvBadges";
             this.dgvBadges.Size = new System.Drawing.Size(516, 230);
             this.dgvBadges.TabIndex = 13;
@@ -251,7 +317,7 @@
             //
             // btnClose
             //
-            this.btnClose.Location = new System.Drawing.Point(200, 528);
+            this.btnClose.Location = new System.Drawing.Point(200, 592);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(200, 44);
             this.btnClose.TabIndex = 14;
@@ -267,7 +333,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
-            this.ClientSize = new System.Drawing.Size(600, 590);
+            this.ClientSize = new System.Drawing.Size(600, 654);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.pnlInfo);
             this.Controls.Add(this.pnlBadges);
@@ -280,6 +346,12 @@
             this.AcceptButton = this.btnClose;
             this.CancelButton = this.btnClose;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBadges)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -300,6 +372,12 @@
         private System.Windows.Forms.Label lblUnlockedLevel;
         private PhishingGame.Controls.ModernPanel pnlBadges;
         private System.Windows.Forms.Label lblBadgesTitle;
+        private System.Windows.Forms.PictureBox picBadge1;
+        private System.Windows.Forms.PictureBox picBadge2;
+        private System.Windows.Forms.PictureBox picBadge3;
+        private System.Windows.Forms.PictureBox picBadge4;
+        private System.Windows.Forms.PictureBox picBadge5;
+        private System.Windows.Forms.PictureBox picBadge6;
         private System.Windows.Forms.DataGridView dgvBadges;
         private System.Windows.Forms.DataGridViewTextBoxColumn colBadge;
         private System.Windows.Forms.DataGridViewTextBoxColumn colHow;

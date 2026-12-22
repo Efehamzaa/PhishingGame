@@ -5,9 +5,9 @@ E-posta, SMS ve linklerin tuzak olup olmadığını tahmin ettiğiniz Windows Fo
 - Forms/   : LoginForm, MainForm, GameForm, ResultForm, StatsForm, ProfileForm
 - Data/    : Database, UserRepository, ScoreRepository, BadgeRepository, QuestionLoader
 - Models/  : Models.cs
-- Helpers/ : PasswordHasher, ReportExporter, LevelRules, BadgeRules, HintRules, AppSettings, Sounds
+- Helpers/ : PasswordHasher, ReportExporter, LevelRules, BadgeRules, HintRules, AppSettings, Sounds, Images
 - Controls/: RoundedButton, ModernPanel, TimeBar
-- Content/ : sorular.json, Sounds
+- Content/ : sorular.json, Sounds, Images
 
 ## Çalıştırma
 1. `PhishingGame.slnx` dosyasını Visual Studio ile açın.

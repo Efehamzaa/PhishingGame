@@ -51,6 +51,7 @@ namespace PhishingGame.Forms
         {
             Question q = questions[index];
             lblCategory.Text = q.Category;
+            picCategory.Image = Images.Category(q.Category);
             lblSender.Text = "Gönderen / Kaynak: " + q.Sender;
             txtContent.Text = q.Content;
 
@@ -122,6 +123,7 @@ namespace PhishingGame.Forms
             else Sounds.Wrong();
 
             lblFeedback.ForeColor = isCorrect ? green : red;
+            picFeedback.Image = Images.Get(isCorrect ? "dogru.png" : "yanlis.png");
             lblExplanation.Text = q.Explanation;
             pnlFeedback.Visible = true;
             UpdateStatus();
@@ -190,11 +192,19 @@ namespace PhishingGame.Forms
         {
             lblQuestionNo.Text = "Soru " + (index + 1) + " / " + questions.Count;
             lblScore.Text = "Puan: " + Result.Score;
-            lblLives.Text = "Can: " + new string('♥', lives) + new string('♡', MaxLives - lives);
+            ShowLives();
             lblCombo.Text = "Kombo: " + combo;
             lblTime.Text = remaining + " sn";
             lblTime.ForeColor = remaining <= 5 ? red : Color.FromArgb(30, 41, 59);
             progressTime.Value = remaining;
+        }
+
+        // Kalan can kadar dolu kalp, giden canlar için soluk kalp gösterir
+        private void ShowLives()
+        {
+            PictureBox[] hearts = { picLife1, picLife2, picLife3 };
+            for (int i = 0; i < hearts.Length; i++)
+                hearts[i].Image = Images.Get(i < lives ? "kalp.png" : "kalp_bos.png");
         }
 
         private void SetAnswerButtons(bool enabled)
@@ -220,6 +230,7 @@ namespace PhishingGame.Forms
 
             lblFeedback.Text = "İpucu";
             lblFeedback.ForeColor = amber;
+            picFeedback.Image = Images.Get("ipucu.png");
             lblExplanation.Text = HintRules.Get(questions[index].Category);
             pnlFeedback.Visible = true;
             txtContent.Focus();

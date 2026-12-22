@@ -28,12 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartResultArea = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend chartResultLegend = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series chartResultSeries = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.pnlHeader = new PhishingGame.Controls.ModernPanel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblMessage = new System.Windows.Forms.Label();
             this.lblScore = new System.Windows.Forms.Label();
             this.lblCounts = new System.Windows.Forms.Label();
             this.lblBadges = new System.Windows.Forms.Label();
+            this.chartResult = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.pnlWrong = new PhishingGame.Controls.ModernPanel();
             this.lblWrongTitle = new System.Windows.Forms.Label();
             this.dgvWrong = new System.Windows.Forms.DataGridView();
@@ -42,6 +46,7 @@
             this.colExplanation = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnReplay = new PhishingGame.Controls.RoundedButton();
             this.btnMenu = new PhishingGame.Controls.RoundedButton();
+            ((System.ComponentModel.ISupportInitialize)(this.chartResult)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvWrong)).BeginInit();
             this.SuspendLayout();
             //
@@ -84,7 +89,7 @@
             //
             this.lblScore.Location = new System.Drawing.Point(24, 112);
             this.lblScore.Name = "lblScore";
-            this.lblScore.Size = new System.Drawing.Size(752, 44);
+            this.lblScore.Size = new System.Drawing.Size(440, 44);
             this.lblScore.TabIndex = 3;
             this.lblScore.Text = "Puan: 0";
             this.lblScore.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
@@ -95,7 +100,7 @@
             //
             this.lblCounts.Location = new System.Drawing.Point(24, 158);
             this.lblCounts.Name = "lblCounts";
-            this.lblCounts.Size = new System.Drawing.Size(752, 26);
+            this.lblCounts.Size = new System.Drawing.Size(440, 26);
             this.lblCounts.TabIndex = 4;
             this.lblCounts.Text = "Doğru: 0     Yanlış: 0";
             this.lblCounts.Font = new System.Drawing.Font("Segoe UI", 12F);
@@ -106,20 +111,44 @@
             //
             this.lblBadges.Location = new System.Drawing.Point(24, 188);
             this.lblBadges.Name = "lblBadges";
-            this.lblBadges.Size = new System.Drawing.Size(752, 24);
+            this.lblBadges.Size = new System.Drawing.Size(440, 46);
             this.lblBadges.TabIndex = 5;
             this.lblBadges.Text = "";
             this.lblBadges.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblBadges.ForeColor = System.Drawing.Color.FromArgb(217, 119, 6);
             this.lblBadges.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
+            // chartResult
+            //
+            chartResultArea.BackColor = System.Drawing.Color.Transparent;
+            chartResultArea.Name = "Alan";
+            this.chartResult.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.chartResult.ChartAreas.Add(chartResultArea);
+            chartResultLegend.BackColor = System.Drawing.Color.Transparent;
+            chartResultLegend.Font = new System.Drawing.Font("Segoe UI", 10F);
+            chartResultLegend.IsTextAutoFit = false;
+            chartResultLegend.Name = "Aciklama";
+            this.chartResult.Legends.Add(chartResultLegend);
+            chartResultSeries.ChartArea = "Alan";
+            chartResultSeries.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Pie;
+            chartResultSeries.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            chartResultSeries.IsValueShownAsLabel = true;
+            chartResultSeries.LabelForeColor = System.Drawing.Color.White;
+            chartResultSeries.Legend = "Aciklama";
+            chartResultSeries.Name = "Cevaplar";
+            this.chartResult.Series.Add(chartResultSeries);
+            this.chartResult.Location = new System.Drawing.Point(476, 106);
+            this.chartResult.Name = "chartResult";
+            this.chartResult.Size = new System.Drawing.Size(300, 146);
+            this.chartResult.TabIndex = 11;
+            //
             // pnlWrong
             //
             this.pnlWrong.Controls.Add(this.lblWrongTitle);
             this.pnlWrong.Controls.Add(this.dgvWrong);
-            this.pnlWrong.Location = new System.Drawing.Point(24, 220);
+            this.pnlWrong.Location = new System.Drawing.Point(24, 260);
             this.pnlWrong.Name = "pnlWrong";
-            this.pnlWrong.Size = new System.Drawing.Size(752, 310);
+            this.pnlWrong.Size = new System.Drawing.Size(752, 270);
             this.pnlWrong.TabIndex = 6;
             this.pnlWrong.BackColor = System.Drawing.Color.White;
             this.pnlWrong.Radius = 14;
@@ -140,7 +169,7 @@
             this.dgvWrong.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colContent, this.colAnswer, this.colExplanation });
             this.dgvWrong.Location = new System.Drawing.Point(18, 46);
             this.dgvWrong.Name = "dgvWrong";
-            this.dgvWrong.Size = new System.Drawing.Size(716, 248);
+            this.dgvWrong.Size = new System.Drawing.Size(716, 208);
             this.dgvWrong.TabIndex = 8;
             this.dgvWrong.AllowUserToAddRows = false;
             this.dgvWrong.AllowUserToDeleteRows = false;
@@ -220,6 +249,7 @@
             this.Controls.Add(this.lblScore);
             this.Controls.Add(this.lblCounts);
             this.Controls.Add(this.lblBadges);
+            this.Controls.Add(this.chartResult);
             this.Controls.Add(this.pnlWrong);
             this.Controls.Add(this.btnReplay);
             this.Controls.Add(this.btnMenu);
@@ -230,6 +260,7 @@
             this.Text = "Phishing Avcısı - Sonuç";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Shown += new System.EventHandler(this.ResultForm_Shown);
+            ((System.ComponentModel.ISupportInitialize)(this.chartResult)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvWrong)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -243,6 +274,7 @@
         private System.Windows.Forms.Label lblScore;
         private System.Windows.Forms.Label lblCounts;
         private System.Windows.Forms.Label lblBadges;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartResult;
         private PhishingGame.Controls.ModernPanel pnlWrong;
         private System.Windows.Forms.Label lblWrongTitle;
         private System.Windows.Forms.DataGridView dgvWrong;

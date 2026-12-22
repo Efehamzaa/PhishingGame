@@ -23,15 +23,18 @@ namespace PhishingGame.Forms
             ShowBadges(user.Id);
         }
 
-        // Kazanılan rozetler tarihiyle, kazanılmayanlar gri görünür
+        // Kazanılan rozetler resmi ve tarihiyle, kazanılmayanlar gri ve kilitli görünür
         private void ShowBadges(int userId)
         {
             Dictionary<string, DateTime> earned = BadgeRepository.GetAll(userId);
+            PictureBox[] pictures = { picBadge1, picBadge2, picBadge3, picBadge4, picBadge5, picBadge6 };
             int total = BadgeRules.All.GetLength(0);
             for (int i = 0; i < total; i++)
             {
                 string name = BadgeRules.All[i, 0];
                 bool has = earned.ContainsKey(name);
+                // rozet1.png, rozet2.png... BadgeRules.All ile aynı sırada
+                pictures[i].Image = Images.Get(has ? "rozet" + (i + 1) + ".png" : "rozet_kilitli.png");
                 int row = dgvBadges.Rows.Add(name, BadgeRules.All[i, 1],
                     has ? earned[name].ToString("dd.MM.yyyy") : "Kilitli");
                 Color color = has ? Color.FromArgb(217, 119, 6) : Color.FromArgb(148, 163, 184);

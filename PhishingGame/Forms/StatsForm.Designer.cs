@@ -37,6 +37,9 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartLineChartArea = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Series chartLineSeries = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Title chartLineTitle = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartLeadersChartArea = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Series chartLeadersSeries = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title chartLeadersTitle = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.tabControl = new System.Windows.Forms.TabControl();
             this.tabCharts = new System.Windows.Forms.TabPage();
             this.tabLeaderboard = new System.Windows.Forms.TabPage();
@@ -44,6 +47,7 @@
             this.chartPie = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartColumn = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartLine = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.chartLeaders = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.lblLevel = new System.Windows.Forms.Label();
             this.cmbLevel = new System.Windows.Forms.ComboBox();
             this.lblLeaderboardInfo = new System.Windows.Forms.Label();
@@ -60,6 +64,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.chartPie)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartColumn)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartLine)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartLeaders)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeaderboard)).BeginInit();
             this.tabControl.SuspendLayout();
             this.tabCharts.SuspendLayout();
@@ -96,6 +101,7 @@
             this.tabLeaderboard.Controls.Add(this.cmbLevel);
             this.tabLeaderboard.Controls.Add(this.lblLeaderboardInfo);
             this.tabLeaderboard.Controls.Add(this.dgvLeaderboard);
+            this.tabLeaderboard.Controls.Add(this.chartLeaders);
             this.tabLeaderboard.Location = new System.Drawing.Point(4, 26);
             this.tabLeaderboard.Name = "tabLeaderboard";
             this.tabLeaderboard.Size = new System.Drawing.Size(842, 470);
@@ -223,7 +229,7 @@
             this.dgvLeaderboard.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colRank, this.colPlayer, this.colBest, this.colGames });
             this.dgvLeaderboard.Location = new System.Drawing.Point(20, 58);
             this.dgvLeaderboard.Name = "dgvLeaderboard";
-            this.dgvLeaderboard.Size = new System.Drawing.Size(800, 390);
+            this.dgvLeaderboard.Size = new System.Drawing.Size(420, 390);
             this.dgvLeaderboard.TabIndex = 10;
             this.dgvLeaderboard.AllowUserToAddRows = false;
             this.dgvLeaderboard.AllowUserToDeleteRows = false;
@@ -245,32 +251,59 @@
             this.dgvLeaderboard.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.dgvLeaderboard.RowTemplate.Height = 32;
             //
+            // chartLeaders
+            //
+            chartLeadersChartArea.Name = "Alan";
+            chartLeadersChartArea.AxisX.Interval = 1D;
+            chartLeadersChartArea.AxisX.IsReversed = true;
+            chartLeadersChartArea.AxisX.LineColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            chartLeadersChartArea.AxisX.MajorGrid.Enabled = false;
+            chartLeadersChartArea.AxisY.LineColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            chartLeadersChartArea.AxisY.MajorGrid.LineColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            chartLeadersChartArea.AxisY.Minimum = 0D;
+            chartLeadersChartArea.AxisY.LabelStyle.Enabled = false;
+            chartLeadersSeries.Color = System.Drawing.Color.FromArgb(165, 180, 252);
+            this.chartLeaders.ChartAreas.Add(chartLeadersChartArea);
+            chartLeadersSeries.ChartArea = "Alan";
+            chartLeadersSeries.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Bar;
+            chartLeadersSeries.IsValueShownAsLabel = true;
+            chartLeadersSeries.Name = "Puan";
+            this.chartLeaders.Series.Add(chartLeadersSeries);
+            chartLeadersTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            chartLeadersTitle.Name = "Baslik";
+            chartLeadersTitle.Text = "En iyi skorlar";
+            this.chartLeaders.Titles.Add(chartLeadersTitle);
+            this.chartLeaders.Location = new System.Drawing.Point(450, 58);
+            this.chartLeaders.Name = "chartLeaders";
+            this.chartLeaders.Size = new System.Drawing.Size(380, 390);
+            this.chartLeaders.TabIndex = 15;
+            //
             // colRank
             //
             this.colRank.Name = "colRank";
             this.colRank.HeaderText = "Sıra";
-            this.colRank.Width = 80;
+            this.colRank.Width = 50;
             this.colRank.ReadOnly = true;
             //
             // colPlayer
             //
             this.colPlayer.Name = "colPlayer";
             this.colPlayer.HeaderText = "Oyuncu";
-            this.colPlayer.Width = 400;
+            this.colPlayer.Width = 170;
             this.colPlayer.ReadOnly = true;
             //
             // colBest
             //
             this.colBest.Name = "colBest";
             this.colBest.HeaderText = "En iyi skor";
-            this.colBest.Width = 155;
+            this.colBest.Width = 95;
             this.colBest.ReadOnly = true;
             //
             // colGames
             //
             this.colGames.Name = "colGames";
             this.colGames.HeaderText = "Oyun sayısı";
-            this.colGames.Width = 155;
+            this.colGames.Width = 100;
             this.colGames.ReadOnly = true;
             //
             // lblWeakTitle
@@ -346,6 +379,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.chartPie)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartColumn)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartLine)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartLeaders)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLeaderboard)).EndInit();
             this.tabControl.ResumeLayout(false);
             this.tabControl.PerformLayout();
@@ -366,6 +400,7 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart chartPie;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartColumn;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartLine;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartLeaders;
         private System.Windows.Forms.Label lblLevel;
         private System.Windows.Forms.ComboBox cmbLevel;
         private System.Windows.Forms.Label lblLeaderboardInfo;

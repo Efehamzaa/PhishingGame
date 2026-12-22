@@ -36,7 +36,11 @@
             this.pnlStatus = new PhishingGame.Controls.ModernPanel();
             this.lblQuestionNo = new System.Windows.Forms.Label();
             this.lblScore = new System.Windows.Forms.Label();
-            this.lblLives = new System.Windows.Forms.Label();
+            this.picLife1 = new System.Windows.Forms.PictureBox();
+            this.picLife2 = new System.Windows.Forms.PictureBox();
+            this.picLife3 = new System.Windows.Forms.PictureBox();
+            this.picCategory = new System.Windows.Forms.PictureBox();
+            this.picFeedback = new System.Windows.Forms.PictureBox();
             this.lblCombo = new System.Windows.Forms.Label();
             this.progressTime = new PhishingGame.Controls.TimeBar();
             this.lblTime = new System.Windows.Forms.Label();
@@ -55,6 +59,11 @@
             this.btnQuit = new PhishingGame.Controls.RoundedButton();
             this.btnNext = new PhishingGame.Controls.RoundedButton();
             this.timer = new System.Windows.Forms.Timer(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.picLife1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLife2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLife3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picCategory)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picFeedback)).BeginInit();
             this.SuspendLayout();
             //
             // pnlPause
@@ -110,7 +119,9 @@
             //
             this.pnlStatus.Controls.Add(this.lblQuestionNo);
             this.pnlStatus.Controls.Add(this.lblScore);
-            this.pnlStatus.Controls.Add(this.lblLives);
+            this.pnlStatus.Controls.Add(this.picLife1);
+            this.pnlStatus.Controls.Add(this.picLife2);
+            this.pnlStatus.Controls.Add(this.picLife3);
             this.pnlStatus.Controls.Add(this.lblCombo);
             this.pnlStatus.Location = new System.Drawing.Point(0, 0);
             this.pnlStatus.Name = "pnlStatus";
@@ -144,17 +155,32 @@
             this.lblScore.BackColor = System.Drawing.Color.Transparent;
             this.lblScore.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
-            // lblLives
+            // picLife1
             //
-            this.lblLives.Location = new System.Drawing.Point(385, 18);
-            this.lblLives.Name = "lblLives";
-            this.lblLives.Size = new System.Drawing.Size(175, 34);
-            this.lblLives.TabIndex = 7;
-            this.lblLives.Text = "Can: 3";
-            this.lblLives.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblLives.ForeColor = System.Drawing.Color.White;
-            this.lblLives.BackColor = System.Drawing.Color.Transparent;
-            this.lblLives.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.picLife1.BackColor = System.Drawing.Color.Transparent;
+            this.picLife1.Location = new System.Drawing.Point(420, 20);
+            this.picLife1.Name = "picLife1";
+            this.picLife1.Size = new System.Drawing.Size(30, 30);
+            this.picLife1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLife1.TabStop = false;
+            //
+            // picLife2
+            //
+            this.picLife2.BackColor = System.Drawing.Color.Transparent;
+            this.picLife2.Location = new System.Drawing.Point(457, 20);
+            this.picLife2.Name = "picLife2";
+            this.picLife2.Size = new System.Drawing.Size(30, 30);
+            this.picLife2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLife2.TabStop = false;
+            //
+            // picLife3
+            //
+            this.picLife3.BackColor = System.Drawing.Color.Transparent;
+            this.picLife3.Location = new System.Drawing.Point(494, 20);
+            this.picLife3.Name = "picLife3";
+            this.picLife3.Size = new System.Drawing.Size(30, 30);
+            this.picLife3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picLife3.TabStop = false;
             //
             // lblCombo
             //
@@ -187,6 +213,7 @@
             //
             // pnlCard
             //
+            this.pnlCard.Controls.Add(this.picCategory);
             this.pnlCard.Controls.Add(this.pnlCategory);
             this.pnlCard.Controls.Add(this.lblSender);
             this.pnlCard.Controls.Add(this.txtContent);
@@ -197,10 +224,18 @@
             this.pnlCard.BackColor = System.Drawing.Color.White;
             this.pnlCard.Radius = 14;
             //
+            // picCategory
+            //
+            this.picCategory.Location = new System.Drawing.Point(20, 10);
+            this.picCategory.Name = "picCategory";
+            this.picCategory.Size = new System.Drawing.Size(46, 46);
+            this.picCategory.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picCategory.TabStop = false;
+            //
             // pnlCategory
             //
             this.pnlCategory.Controls.Add(this.lblCategory);
-            this.pnlCategory.Location = new System.Drawing.Point(20, 18);
+            this.pnlCategory.Location = new System.Drawing.Point(78, 18);
             this.pnlCategory.Name = "pnlCategory";
             this.pnlCategory.Size = new System.Drawing.Size(90, 30);
             this.pnlCategory.TabIndex = 12;
@@ -221,9 +256,9 @@
             //
             // lblSender
             //
-            this.lblSender.Location = new System.Drawing.Point(122, 18);
+            this.lblSender.Location = new System.Drawing.Point(180, 18);
             this.lblSender.Name = "lblSender";
-            this.lblSender.Size = new System.Drawing.Size(570, 30);
+            this.lblSender.Size = new System.Drawing.Size(512, 30);
             this.lblSender.TabIndex = 14;
             this.lblSender.Text = "Gönderen / Kaynak:";
             this.lblSender.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -273,6 +308,7 @@
             //
             // pnlFeedback
             //
+            this.pnlFeedback.Controls.Add(this.picFeedback);
             this.pnlFeedback.Controls.Add(this.lblFeedback);
             this.pnlFeedback.Controls.Add(this.lblExplanation);
             this.pnlFeedback.Location = new System.Drawing.Point(24, 448);
@@ -283,20 +319,28 @@
             this.pnlFeedback.Radius = 14;
             this.pnlFeedback.Visible = false;
             //
+            // picFeedback
+            //
+            this.picFeedback.Location = new System.Drawing.Point(16, 25);
+            this.picFeedback.Name = "picFeedback";
+            this.picFeedback.Size = new System.Drawing.Size(52, 52);
+            this.picFeedback.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picFeedback.TabStop = false;
+            //
             // lblFeedback
             //
-            this.lblFeedback.Location = new System.Drawing.Point(20, 12);
+            this.lblFeedback.Location = new System.Drawing.Point(80, 12);
             this.lblFeedback.Name = "lblFeedback";
-            this.lblFeedback.Size = new System.Drawing.Size(672, 28);
+            this.lblFeedback.Size = new System.Drawing.Size(616, 28);
             this.lblFeedback.TabIndex = 19;
             this.lblFeedback.Text = "Doğru!";
             this.lblFeedback.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             //
             // lblExplanation
             //
-            this.lblExplanation.Location = new System.Drawing.Point(20, 43);
+            this.lblExplanation.Location = new System.Drawing.Point(80, 43);
             this.lblExplanation.Name = "lblExplanation";
-            this.lblExplanation.Size = new System.Drawing.Size(672, 50);
+            this.lblExplanation.Size = new System.Drawing.Size(616, 50);
             this.lblExplanation.TabIndex = 20;
             this.lblExplanation.Text = "Açıklama";
             this.lblExplanation.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -389,6 +433,11 @@
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.GameForm_FormClosing);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.GameForm_KeyDown);
             this.Shown += new System.EventHandler(this.GameForm_Shown);
+            ((System.ComponentModel.ISupportInitialize)(this.picLife1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLife2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picLife3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picCategory)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picFeedback)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -402,7 +451,11 @@
         private PhishingGame.Controls.ModernPanel pnlStatus;
         private System.Windows.Forms.Label lblQuestionNo;
         private System.Windows.Forms.Label lblScore;
-        private System.Windows.Forms.Label lblLives;
+        private System.Windows.Forms.PictureBox picLife1;
+        private System.Windows.Forms.PictureBox picLife2;
+        private System.Windows.Forms.PictureBox picLife3;
+        private System.Windows.Forms.PictureBox picCategory;
+        private System.Windows.Forms.PictureBox picFeedback;
         private System.Windows.Forms.Label lblCombo;
         private PhishingGame.Controls.TimeBar progressTime;
         private System.Windows.Forms.Label lblTime;

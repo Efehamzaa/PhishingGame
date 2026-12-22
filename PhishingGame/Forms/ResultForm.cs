@@ -23,6 +23,8 @@ namespace PhishingGame.Forms
             lblScore.Text = "Puan: " + result.Score;
             lblCounts.Text = "Doğru: " + result.Correct + "     Yanlış: " + result.Wrong;
 
+            ShowChart(result);
+
             lblBadges.Text = result.NewBadges.Count == 0
                 ? ""
                 : "Yeni rozet: " + string.Join(", ", result.NewBadges);
@@ -33,6 +35,16 @@ namespace PhishingGame.Forms
             lblWrongTitle.Text = wrongQuestions.Count == 0
                 ? "Hiç yanlışın yok!"
                 : "Yanlış cevapladığın mesajlar";
+        }
+
+        // Pasta: bu oyundaki doğru ve yanlış sayısı (0 olan dilim eklenmez)
+        private void ShowChart(GameResult result)
+        {
+            var points = chartResult.Series["Cevaplar"].Points;
+            if (result.Correct > 0)
+                points[points.AddXY("Doğru", result.Correct)].Color = Color.FromArgb(22, 163, 74);
+            if (result.Wrong > 0)
+                points[points.AddXY("Yanlış", result.Wrong)].Color = Color.FromArgb(220, 38, 38);
         }
 
         private string GetMessage(GameResult result, int wrongCount)

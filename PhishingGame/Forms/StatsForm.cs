@@ -74,10 +74,16 @@ namespace PhishingGame.Forms
             try
             {
                 DataTable table = ScoreRepository.GetLeaderboard(cmbLevel.SelectedIndex + 1);
+                var bars = chartLeaders.Series["Puan"].Points;
                 dgvLeaderboard.Rows.Clear();
+                bars.Clear();
                 int rank = 1;
                 foreach (DataRow row in table.Rows)
+                {
                     dgvLeaderboard.Rows.Add(rank++, row["Oyuncu"], row["EnIyi"], row["Oyun"]);
+                    bars.AddXY(row["Oyuncu"], row["EnIyi"]);   // Aynı skorlar çubuk grafikte
+                }
+                chartLeaders.Visible = table.Rows.Count > 0;
                 dgvLeaderboard.ClearSelection();
             }
             catch (Exception ex)
