@@ -4,3 +4,5 @@ obj/
 *.user
 *.db
 packages/
+settings.txt
+*.csv
